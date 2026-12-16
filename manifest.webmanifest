@@ -1,0 +1,30 @@
+{
+  "name": "DoomsdayQuiz • Seven Questions",
+  "short_name": "DoomsdayQuiz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "description": "Seven film questions or a daily Marvel Krillion round.",
+  "theme_color": "#0a121d",
+  "background_color": "#0a121d",
+  "icons": [
+    {
+      "src": "/doomsdayquiz-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/doomsdayquiz-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/doomsdayquiz-safe.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
