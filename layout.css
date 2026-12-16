@@ -3,8 +3,39 @@
 .strip .ic,.switch .ic{color:var(--gold)}
 .strip a:last-child{color:var(--mint)}
 .strip a:hover,.strip button:hover,.jump a:hover{background:#22394b}
+.screenings{max-width:1180px;scroll-margin-top:14px;padding:clamp(24px,3vw,46px) 0;border-block:1px solid var(--line)}
+.screenings h2{margin-bottom:22px}
+.screenings h2 em{color:var(--gold);font-style:normal}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.quiz-clip{--accent:var(--gold);display:grid;grid-template-rows:auto auto 1fr auto;min-width:0;gap:16px}
+.quiz-clip+ .quiz-clip{--accent:var(--mint)}
+.clip-heading,.clip-heading h3,.clip-heading time,.clip-links a{display:flex;align-items:center;gap:8px}
+.clip-heading{justify-content:space-between}
+.clip-heading h3{font:400 clamp(26px,2.1vw,33px)/1.1 var(--head);letter-spacing:.035em;color:var(--accent)}
+.clip-heading h3 .ic{width:24px;height:24px}
+.clip-heading time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;font-weight:700;gap:5px}
+.clip-heading time .ic{width:16px;height:16px}
+.quiz-clip iframe{border:none;display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border-radius:9px;box-shadow:3px 4px var(--accent);background:#060c13}
+.quiz-clip p{margin-top:4px;color:#d6e0eb;font-size:16px;line-height:1.6;text-align:justify;text-align-last:start;hyphens:auto}
+.clip-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.clip-links a{min-height:46px;justify-content:center;border-radius:8px;padding:8px;background:#192b3c;color:var(--paper);font-weight:bold;font-size:15px;text-decoration:none}
+.clip-links a:first-child{background:var(--accent);color:var(--ink)}
+.clip-links a:first-child .ic{fill:currentColor}
+.clip-links a:hover{background:var(--paper);color:var(--ink)}
+.clip-links a:active{transform:scale(.97)}
+@media(max-width:800px){
+ .strip a[href="#videos"]~a:last-child{grid-column:1/-1;justify-content:center}
+ .video-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .quiz-clip{gap:12px}
+}
+@media(max-width:374px){.clip-links a{font-size:14px;gap:5px;padding-inline:4px}.clip-heading h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.clip-links a:active{transform:none}}
 #guide{max-width:1180px;padding:55px 0 65px}
-.guide-head{margin-bottom:22px}
+.guide-head{margin-bottom:18px}
+.guide-intro{max-width:80ch;margin:0 0 24px;color:#e5eef7;font-size:clamp(17px,1.6vw,21px);line-height:1.55;text-align:justify;text-align-last:start;hyphens:auto}
+.chapter p a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.chapter p a:hover{color:var(--gold)}
+.chapter,.calc,#guide,#faq{scroll-margin-top:14px}
 .guide-head h2,.legal h1{font:400 clamp(38px,5vw,70px)/1.03 var(--head);letter-spacing:.02em}
 .guide-head a{flex:none}
 .guide-head h2{min-width:0;overflow-wrap:anywhere}
