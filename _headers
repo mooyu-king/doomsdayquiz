@@ -7,6 +7,6 @@
 # Partner player
 /play/*
   ! X-Frame-Options
-  Content-Security-Policy: frame-ancestors 'self' https://noillirk.co https://farflungnoillirk.com https://kegillion.games https://kabloom.cc
+  Content-Security-Policy: frame-ancestors 'self' https://noillirk.co https://farflungnoillirk.com https://kegillion.games https://kabloom.cc https://gdkrillion.online https://fortillion.app https://xmasillion.com
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
