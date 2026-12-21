@@ -14,7 +14,8 @@ export function deck(bank,mode,seed) {
  const items=bank.filter(q=>q.mode===mode&&q.set===set)
  if(items.length!==7)throw Error('Incomplete round '+mode+' '+set)
  // The first classic and hard rounds keep their introductory order.
- const round=(set===0&&['classic','hard'].includes(mode))?items:shuffle(items,set*353+101)
+ const ordered=(set===0&&['classic','hard'].includes(mode))?items:shuffle(items,set*353+101)
+ const round=ordered.map(({editions,...item})=>editions?.[seed]??item)
  return ['rare','practice'].includes(mode)?round:arrange(round,seed)
 }
 function arrange(set,seed){
