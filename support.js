@@ -43,9 +43,11 @@ export function history(){
 const mail='marlonqiu2027@gmail.com'
 export function report(ref='General',answer=''){
  const draft=read('draft:'+ref,{}),receipts=read('receipts',[])
+ const flight=ref==='Swingverse'
+ const topics=flight?['Swing controls','City loading or graphics','Scoring','Difficulty','Accessibility or bug','Other']:['Question or source','Missing answer','Scoring','Difficulty','Accessibility or bug','Other']
  modal('Send feedback',`<form id="report"><strong>${esc(ref)}</strong>
- <label>Topic<select name="topic">${['Question or source','Missing answer','Scoring','Difficulty','Accessibility or bug','Other'].map(x=>`<option ${x===draft.topic?'selected':''}>${x}</option>`).join('')}</select></label>
- <label>Your note<textarea name="note" required minlength="5" maxlength="900" rows="4" placeholder="What happened? Include a correction or a public source.">${esc(draft.note||'')}</textarea></label>
+ <label>Topic<select name="topic">${topics.map(x=>`<option ${x===draft.topic?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Your note<textarea name="note" required minlength="5" maxlength="900" rows="4" placeholder="${flight?'Which mode were you playing? Describe what happened and the controls you used.':'What happened? Include a correction or a public source.'}">${esc(draft.note||'')}</textarea></label>
  <small>Include no personal details. Your draft stays on this device. Send shares this note, topic and reference with the editor. For a reply, use email.</small>
  <div class="actions"><button class="primary">${icon('send')}Send report</button><a id="email" href="mailto:${mail}">${icon('mail')}Email instead</a></div><p role="status" id="report-result"></p></form>
  ${receipts.length?'<h3>Recent receipts</h3>'+receipts.map(x=>`<div class="scoreline">${esc(x.ref)} <code>${esc(x.id)}</code></div>`).join(''):''}`)

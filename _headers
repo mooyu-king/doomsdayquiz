@@ -2,6 +2,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+/swingverse/player/*
+  Content-Security-Policy: frame-ancestors 'self'
 /sw.js
   Cache-Control: no-cache
 # Partner player

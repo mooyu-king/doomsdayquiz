@@ -68,12 +68,18 @@ output{display:block;color:var(--mint);font-weight:bold}
 #faq summary{padding:17px 0;min-height:62px;font-size:18px;gap:20px}
 #faq details[open] summary{color:var(--gold)}
 #faq p{margin:0 0 22px}
-.switch>div{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.switch>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .switch a{display:flex;flex-direction:column;align-items:start;border-radius:12px;border:1px solid var(--line);padding:clamp(16px,3vw,38px);background:#142434;text-decoration:none;color:var(--paper)}
 .switch h3{font:400 33px var(--head);letter-spacing:.04em}
 .switch a>.ic{height:38px;width:38px;margin-bottom:16px}
-.switch a:last-child>.ic{color:var(--mint)}
-.switch span{margin-top:auto;font-size:14px}
+.switch a:nth-child(2)>.ic{color:var(--mint)}
+.switch a:last-child>.ic{color:#ff977b}
+.switch span{margin-top:auto;font-size:14px;width:100%;text-align:center}
+@media(min-width:801px) and (max-width:1024px){
+ .switch a{padding:18px}
+ .switch h3{font-size:26px}
+ .switch span{padding-inline:4px;font-size:13px}
+}
 .switch span .ic{color:inherit;fill:currentColor}
 .switch a:hover{border-color:#61869d;transform:translateY(-3px)}
 .legal{max-width:810px;padding:40px 0 90px;overflow-wrap:anywhere}
