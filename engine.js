@@ -16,6 +16,16 @@ export function deck(bank,mode,seed) {
  // The first classic and hard rounds keep their introductory order.
  const ordered=(set===0&&['classic','hard'].includes(mode))?items:shuffle(items,set*353+101)
  const round=ordered.map(({editions,...item})=>editions?.[seed]??item)
+ // Include the release day in new free-play seeds so old links and saves retain their questions.
+ if (['practice','classic'].includes(mode) && seed >= 600000) {
+   const cutoff = Math.min(day(), Math.floor(seed / cycle))
+   const source = mode === 'practice' ? 'rare' : 'daily'
+   const pool = bank.filter(q=>q.mode===source).flatMap(q=>Object.entries(q.editions??{}))
+     .filter(([d])=>Number(d)<cutoff).map(([,q])=>q)
+   const seen = new Set(round.flatMap(q=>[q.frames.play,...q.frames.reveal].map(f=>f.src)))
+   const extra = shuffle(pool,seed).find(q=>![q.frames.play,...q.frames.reveal].some(f=>seen.has(f.src)))
+   if(extra)round[shuffle([0,1,2,3,4,5,6],seed)[0]]=extra
+ }
  return ['rare','practice'].includes(mode)?round:arrange(round,seed)
 }
 function arrange(set,seed){

@@ -212,7 +212,8 @@ document.addEventListener('click',e=>{
    const pending=read('v2:'+m+':set',null)
    // Free play and challenge exits must not skip someone’s unfinished normal round.
    const resume=(daily(s.mode)||s.target!==null)&&last>=0&&!pending?.done
-   start(m,resume?last:(last+1)%cycle)
+   const next=(last+1)%cycle
+   start(m,resume?last:['practice','classic'].includes(m)?day()*cycle+next:next)
    remember()
  }
  if(a==='reset')modal('Restart this set?',`<p>Progress on this attempt will be lost. Completed scores stay in My scores.</p>${btn('restart','retry','Restart','primary')}${btn('close','x','Cancel')}`)
